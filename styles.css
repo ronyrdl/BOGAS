@@ -1,0 +1,120 @@
+body {
+    background: radial-gradient(circle, #0d0b09, #000000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* TV estilo madera oscura */
+.tv {
+    width: 1000px;
+    padding: 35px;
+    background: linear-gradient(145deg, #2b1a12, #120a07);
+    border-radius: 35px;
+    box-shadow: 
+        0 0 100px rgba(0,0,0,0.9),
+        inset 0 0 30px rgba(0,0,0,0.8);
+    border: 4px solid #3a2418;
+}
+
+/* Marco dorado envejecido */
+.pantalla {
+    border: 18px solid #7a5a2c;
+    border-radius: 25px;
+    overflow: hidden;
+    position: relative;
+    background: black;
+    box-shadow: inset 0 0 30px black;
+}
+
+/* Imagen */
+.pantalla img {
+    width: 100%;
+    height: 550px;
+    object-fit: contain; /* 👈 no recorta */
+    background: black;   /* rellena los lados */
+    transition: all 0.7s ease;
+    filter: sepia(0.9) brightness(0.7) contrast(1.3);
+}
+
+/* Efecto pantalla vieja (líneas) */
+.pantalla::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.03),
+        rgba(255,255,255,0.03) 2px,
+        transparent 2px,
+        transparent 5px
+    );
+    top: 0;
+    left: 0;
+}
+
+/* Oscurecer bordes tipo viñeta */
+.pantalla::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 60%, rgba(0,0,0,0.8));
+    top: 0;
+    left: 0;
+}
+
+/* Controles */
+.controles {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+/* Botones estilo medieval */
+button {
+    background: linear-gradient(145deg, #5a3b1f, #2b1a0f);
+    border: 2px solid #8b6b3f;
+    padding: 15px;
+    font-size: 16px;
+    color: #e8d8a8;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 
+        0 0 10px black,
+        inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+/* Hover elegante */
+button:hover {
+    transform: scale(1.1);
+    background: linear-gradient(145deg, #7a5a2c, #3a2418);
+}
+/* botón activo */
+button.activo {
+    background: linear-gradient(145deg, #a67c2e, #5a3b1f);
+    box-shadow: 
+        0 0 15px #d4af37,
+        inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+/* luz debajo */
+button.activo::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 6px;
+    background: #d4af37;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 10px;
+    box-shadow: 0 0 10px #d4af37;
+}
+
+/* importante para posicionar */
+button {
+    position: relative;
+}
